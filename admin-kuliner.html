@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Kuliner - Warung Soto Betawi Bang Mamad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f9f5f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d92323 0%, #a31c1c 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .logo-img {
+      height: 200px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    .admin-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.18);
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .admin-nav {
+      background-color: #a31c1c;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-btn {
+      background-color: white;
+      color: #d92323;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-btn:hover {
+      background-color: #f8f8f8;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background-color: #25D366;
+      color: white;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .orders-container {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .order-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr 1fr 1fr 1fr;
+      background-color: #d92323;
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+    }
+
+    .order-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr 1fr 1fr 1fr;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .order-item:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .order-item:hover {
+      background-color: #fff8f8;
+    }
+
+    .order-status {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .status-new {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .status-processing {
+      background-color: #2196f3;
+      color: white;
+    }
+
+    .status-completed {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .status-cancelled {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-view {
+      background-color: #2196f3;
+      color: white;
+    }
+
+    .btn-process {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .btn-complete {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .btn-cancel {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #d92323;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #777;
+    }
+
+    .order-details {
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-group {
+      margin-bottom: 1rem;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-value {
+      color: #333;
+    }
+
+    .order-items-list {
+      margin: 1.5rem 0;
+    }
+
+    .order-item-detail {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .order-total {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 2px solid #ddd;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #d92323;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    .no-orders {
+      text-align: center;
+      padding: 2rem;
+      color: #777;
+    }
+
+    @media (max-width: 992px) {
+      .order-header, .order-item {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      
+      .hide-on-tablet {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem;
+      }
+      
+      .admin-text {
+        font-size: 1.5rem;
+        padding: 0.6rem 1.8rem;
+      }
+      
+      .order-header, .order-item {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .hide-on-mobile {
+        display: none;
+      }
+      
+      .modal-content {
+        padding: 1.5rem;
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-text {
+        font-size: 1.2rem;
+        padding: 0.5rem 1.5rem;
+      }
+      
+      .order-header, .order-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      
+      .modal-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo1edit.png" alt="Warung Soto Betawi Bang Mamad" class="logo-img">
+    </div>    
+    <div class="admin-text">Admin Panel</div>
+  </header>
+
+  <nav class="admin-nav">
+    <button class="nav-btn active" id="btn-new">Pesanan Baru</button>
+    <button class="nav-btn" id="btn-processing">Diproses</button>
+    <button class="nav-btn" id="btn-completed">Selesai</button>
+    <button class="nav-btn" id="btn-all">Semua Pesanan</button>
+  </nav>
+
+  <main>
+    <div class="orders-container">
+      <div class="order-header">
+        <div>Tanggal</div>
+        <div>Pelanggan</div>
+        <div class="hide-on-tablet">Telepon</div>
+        <div>Total</div>
+        <div>Status</div>
+        <div>Aksi</div>
+      </div>
+      <div id="orders-list">
+        <div class="no-orders">Memuat pesanan...</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="order-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Detail Pesanan</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="order-details" id="modal-order-details">
+        <!-- Detail pesanan akan diisi oleh JavaScript -->
+      </div>
+      <div class="modal-actions">
+        <button class="action-btn btn-process" id="btn-process-order">Proses Pesanan</button>
+        <button class="action-btn btn-complete" id="btn-complete-order">Tandai Selesai</button>
+        <button class="action-btn btn-cancel" id="btn-cancel-order">Batalkan Pesanan</button>
+        <button class="action-btn btn-whatsapp" id="btn-whatsapp">Kirim WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Variabel global untuk menyimpan data pesanan dan pesanan yang sedang dilihat
+    let allOrders = [];
+    let currentOrder = null;
+    let currentFilter = 'new';
+
+    // Fungsi untuk memuat data pesanan dari Google Sheets
+    async function loadOrders() {
+      try {
+        document.getElementById('orders-list').innerHTML = '<div class="no-orders">Memuat pesanan...</div>';
+        
+        const response = await fetch('https://script.google.com/macros/s/AKfycbxoEibHdK7ZjzoCaT5VoOi3ghPMp3PF0cHgVmIOX8fvUMeKhnfTVJ-Zc20xhcATEdhfeg/exec?action=getOrders');
+        const data = await response.json();
+        
+        if (data && data.orders) {
+          allOrders = data.orders;
+          displayOrders(currentFilter);
+        } else {
+          document.getElementById('orders-list').innerHTML = '<div class="no-orders">Tidak ada pesanan</div>';
+        }
+      } catch (error) {
+        console.error('Error loading orders:', error);
+        document.getElementById('orders-list').innerHTML = '<div class="no-orders">Gagal memuat pesanan</div>';
+      }
+    }
+
+    // Fungsi untuk menampilkan pesanan berdasarkan filter
+    function displayOrders(filter) {
+      const ordersList = document.getElementById('orders-list');
+      
+      if (allOrders.length === 0) {
+        ordersList.innerHTML = '<div class="no-orders">Tidak ada pesanan</div>';
+        return;
+      }
+      
+      let filteredOrders = [];
+      
+      switch(filter) {
+        case 'new':
+          filteredOrders = allOrders.filter(order => order.status === 'new');
+          break;
+        case 'processing':
+          filteredOrders = allOrders.filter(order => order.status === 'processing');
+          break;
+        case 'completed':
+          filteredOrders = allOrders.filter(order => order.status === 'completed');
+          break;
+        default:
+          filteredOrders = allOrders;
+      }
+      
+      if (filteredOrders.length === 0) {
+        ordersList.innerHTML = '<div class="no-orders">Tidak ada pesanan</div>';
+        return;
+      }
+      
+      ordersList.innerHTML = '';
+      
+      filteredOrders.forEach(order => {
+        const orderElement = document.createElement('div');
+        orderElement.className = 'order-item';
+        orderElement.innerHTML = `
+          <div>${formatDate(order.timestamp)}</div>
+          <div>${order.nama || '-'}</div>
+          <div class="hide-on-tablet">${order.telepon || '-'}</div>
+          <div>Rp ${parseInt(order.total || 0).toLocaleString('id-ID')}</div>
+          <div>
+            <span class="order-status status-${order.status || 'new'}">
+              ${getStatusText(order.status)}
+            </span>
+          </div>
+          <div>
+            <button class="action-btn btn-view" data-id="${order.id}">Lihat</button>
+          </div>
+        `;
+        ordersList.appendChild(orderElement);
+      });
+      
+      // Tambahkan event listener untuk tombol lihat
+      document.querySelectorAll('.btn-view').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const orderId = e.target.getAttribute('data-id');
+          viewOrderDetails(orderId);
+        });
+      });
+    }
+
+    // Fungsi untuk melihat detail pesanan
+    function viewOrderDetails(orderId) {
+      currentOrder = allOrders.find(order => order.id == orderId);
+      
+      if (!currentOrder) return;
+      
+      const modalDetails = document.getElementById('modal-order-details');
+      
+      // Format items pesanan
+      let itemsHtml = '';
+      if (currentOrder.items && currentOrder.items.length > 0) {
+        itemsHtml = `
+          <div class="order-items-list">
+            <div class="detail-label">Items Pesanan:</div>
+            ${currentOrder.items.map(item => `
+              <div class="order-item-detail">
+                <div>${item.name}</div>
+                <div>${item.quantity} x Rp ${parseInt(item.price).toLocaleString('id-ID')}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      modalDetails.innerHTML = `
+        <div class="detail-group">
+          <div class="detail-label">Tanggal Pesanan:</div>
+          <div class="detail-value">${formatDateTime(currentOrder.timestamp)}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Nama Pelanggan:</div>
+          <div class="detail-value">${currentOrder.nama || '-'}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Telepon:</div>
+          <div class="detail-value">${currentOrder.telepon || '-'}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Alamat:</div>
+          <div class="detail-value">${currentOrder.alamat || '-'}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Jarak:</div>
+          <div class="detail-value">${currentOrder.jarak || '0'} km</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Catatan:</div>
+          <div class="detail-value">${currentOrder.catatan || '-'}</div>
+        </div>
+        ${itemsHtml}
+        <div class="detail-group">
+          <div class="detail-label">Subtotal:</div>
+          <div class="detail-value">Rp ${parseInt(currentOrder.subtotal || 0).toLocaleString('id-ID')}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Ongkos Kirim:</div>
+          <div class="detail-value">Rp ${parseInt(currentOrder.ongkir || 0).toLocaleString('id-ID')}</div>
+        </div>
+        <div class="detail-group">
+          <div class="detail-label">Pajak:</div>
+          <div class="detail-value">Rp ${parseInt(currentOrder.pajak || 0).toLocaleString('id-ID')}</div>
+        </div>
+        <div class="order-total">
+          Total: Rp ${parseInt(currentOrder.total || 0).toLocaleString('id-ID')}
+        </div>
+      `;
+      
+      // Tampilkan modal
+      document.getElementById('order-modal').style.display = 'flex';
+      
+      // Sesuaikan tombol aksi berdasarkan status
+      updateActionButtons(currentOrder.status);
+    }
+
+    // Fungsi untuk memperbarui tampilan tombol aksi berdasarkan status
+    function updateActionButtons(status) {
+      const btnProcess = document.getElementById('btn-process-order');
+      const btnComplete = document.getElementById('btn-complete-order');
+      const btnCancel = document.getElementById('btn-cancel-order');
+      
+      // Sembunyikan semua tombol terlebih dahulu
+      btnProcess.style.display = 'none';
+      btnComplete.style.display = 'none';
+      btnCancel.style.display = 'none';
+      
+      // Tampilkan tombol yang sesuai berdasarkan status
+      switch(status) {
+        case 'new':
+          btnProcess.style.display = 'inline-block';
+          btnCancel.style.display = 'inline-block';
+          break;
+        case 'processing':
+          btnComplete.style.display = 'inline-block';
+          btnCancel.style.display = 'inline-block';
+          break;
+        case 'completed':
+        case 'cancelled':
+          // Untuk pesanan yang sudah selesai atau dibatalkan, tidak perlu tombol aksi
+          break;
+      }
+    }
+
+    // Fungsi untuk memperbarui status pesanan
+    async function updateOrderStatus(status) {
+      if (!currentOrder) return;
+      
+      try {
+        const response = await fetch('https://script.google.com/macros/s/AKfycbxoEibHdK7ZjzoCaT5VoOi3ghPMp3PF0cHgVmIOX8fvUMeKhnfTVJ-Zc20xhcATEdhfeg/exec?action=updateStatus', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: currentOrder.id,
+            status: status
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // Perbarui status di local data
+          currentOrder.status = status;
+          const index = allOrders.findIndex(order => order.id == currentOrder.id);
+          if (index !== -1) {
+            allOrders[index].status = status;
+          }
+          
+          // Perbarui tampilan
+          displayOrders(currentFilter);
+          
+          // Tutup modal
+          document.getElementById('order-modal').style.display = 'none';
+          
+          alert('Status pesanan berhasil diperbarui!');
+        } else {
+          alert('Gagal memperbarui status pesanan.');
+        }
+      } catch (error) {
+        console.error('Error updating order status:', error);
+        alert('Terjadi kesalahan saat memperbarui status pesanan.');
+      }
+    }
+
+    // Fungsi untuk mengirim pesan WhatsApp
+    function sendWhatsApp() {
+      if (!currentOrder) return;
+      
+      let message = `Halo ${currentOrder.nama || 'Pelanggan'},\n\n`;
+      message += `Terima kasih telah memesan di Warung Soto Betawi Bang Mamad.\n\n`;
+      message += `*Detail Pesanan Anda:*\n`;
+      message += `- Tanggal: ${formatDateTime(currentOrder.timestamp)}\n`;
+      message += `- Status: ${getStatusText(currentOrder.status)}\n\n`;
+      
+      if (currentOrder.items && currentOrder.items.length > 0) {
+        message += `*Items:*\n`;
+        currentOrder.items.forEach(item => {
+          message += `- ${item.name} (${item.quantity}x) - Rp ${parseInt(item.price).toLocaleString('id-ID')}\n`;
+        });
+        message += `\n`;
+      }
+      
+      message += `*Total: Rp ${parseInt(currentOrder.total || 0).toLocaleString('id-ID')}*\n\n`;
+      message += `Kami akan segera memproses pesanan Anda. Jika ada pertanyaan, jangan ragu untuk menghubungi kami.\n\n`;
+      message += `Terima kasih,\nWarung Soto Betawi Bang Mamad`;
+      
+      const encodedMessage = encodeURIComponent(message);
+      window.open(`https://wa.me/${currentOrder.telepon}?text=${encodedMessage}`, '_blank');
+    }
+
+    // Fungsi utilitas untuk memformat tanggal
+    function formatDate(timestamp) {
+      if (!timestamp) return '-';
+      const date = new Date(timestamp);
+      return date.toLocaleDateString('id-ID');
+    }
+
+    // Fungsi utilitas untuk memformat tanggal dan waktu
+    function formatDateTime(timestamp) {
+      if (!timestamp) return '-';
+      const date = new Date(timestamp);
+      return date.toLocaleString('id-ID');
+    }
+
+    // Fungsi utilitas untuk mendapatkan teks status
+    function getStatusText(status) {
+      switch(status) {
+        case 'new': return 'Baru';
+        case 'processing': return 'Diproses';
+        case 'completed': return 'Selesai';
+        case 'cancelled': return 'Dibatalkan';
+        default: return 'Baru';
+      }
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      // Muat data pesanan
+      loadOrders();
+      
+      // Setup event listener untuk filter
+      document.getElementById('btn-new').addEventListener('click', () => {
+        currentFilter = 'new';
+        setActiveButton('btn-new');
+        displayOrders('new');
+      });
+      
+      document.getElementById('btn-processing').addEventListener('click', () => {
+        currentFilter = 'processing';
+        setActiveButton('btn-processing');
+        displayOrders('processing');
+      });
+      
+      document.getElementById('btn-completed').addEventListener('click', () => {
+        currentFilter = 'completed';
+        setActiveButton('btn-completed');
+        displayOrders('completed');
+      });
+      
+      document.getElementById('btn-all').addEventListener('click', () => {
+        currentFilter = 'all';
+        setActiveButton('btn-all');
+        displayOrders('all');
+      });
+      
+      // Setup event listener untuk tombol aksi di modal
+      document.getElementById('btn-process-order').addEventListener('click', () => {
+        updateOrderStatus('processing');
+      });
+      
+      document.getElementById('btn-complete-order').addEventListener('click', () => {
+        updateOrderStatus('completed');
+      });
+      
+      document.getElementById('btn-cancel-order').addEventListener('click', () => {
+        if (confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')) {
+          updateOrderStatus('cancelled');
+        }
+      });
+      
+      document.getElementById('btn-whatsapp').addEventListener('click', sendWhatsApp);
+      
+      // Setup event listener untuk menutup modal
+      document.querySelector('.close-modal').addEventListener('click', () => {
+        document.getElementById('order-modal').style.display = 'none';
+      });
+      
+      // Tutup modal ketika klik di luar konten modal
+      window.addEventListener('click', (e) => {
+        if (e.target === document.getElementById('order-modal')) {
+          document.getElementById('order-modal').style.display = 'none';
+        }
+      });
+    });
+
+    // Fungsi untuk mengatur tombol aktif
+    function setActiveButton(buttonId) {
+      // Hapus kelas aktif dari semua tombol
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Tambahkan kelas aktif ke tombol yang diklik
+      document.getElementById(buttonId).classList.add('active');
+    }
+
+    // Auto-refresh data setiap 30 detik
+    setInterval(loadOrders, 30000);
+  </script>
+</body>
+</html>
